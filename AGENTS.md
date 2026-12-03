@@ -169,3 +169,7 @@ tests count as no result.
 Run `bun run doctor` after React changes and `bun run doctor --verbose --scope
 changed` for a regression check. The reviewed findings, exclusions, and
 reporting rules are in [docs/react-doctor.md](docs/react-doctor.md).
+
+## Commit hooks
+
+Run once per clone: `git config core.hooksPath scripts/hooks` (blocks bad commit subjects; tests: `python3 scripts/test_commit_subject_check.py`).
