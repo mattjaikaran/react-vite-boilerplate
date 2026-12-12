@@ -172,4 +172,6 @@ reporting rules are in [docs/react-doctor.md](docs/react-doctor.md).
 
 ## Commit hooks
 
-Run once per clone: `git config core.hooksPath scripts/hooks` (blocks bad commit subjects; tests: `python3 scripts/test_commit_subject_check.py`).
+Run once per clone: `git config core.hooksPath .githooks` (runs the pre-commit
+AGENT_DOCS check and blocks bad commit subjects; tests:
+`python3 scripts/test_commit_subject_check.py`).
