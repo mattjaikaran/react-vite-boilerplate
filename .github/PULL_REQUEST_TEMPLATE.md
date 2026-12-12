@@ -6,7 +6,7 @@ Closes #<issue>
 
 ## Changes
 
-- 
+-
 
 ## Verification
 
