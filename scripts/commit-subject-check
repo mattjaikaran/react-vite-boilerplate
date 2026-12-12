@@ -16,6 +16,14 @@ EXAMPLE = "feat(prism): Add situational split coverage audit"
 BODY_WRAP = 72
 
 
+SCISSORS = "# ------------------------ >8 ------------------------"
+
+
+def message_of(text):
+    """Commit message proper: text above the `git commit -v` scissors line."""
+    return text.split(SCISSORS, 1)[0]
+
+
 def subject_of(text):
     """First non-comment, non-empty line, or None for empty/comment-only messages."""
     for line in text.splitlines():
@@ -47,7 +55,7 @@ def check(text):
             problems.append("commit subject summary must start with a capital letter: %s" % subject)
         if summary.endswith("."):
             problems.append("commit subject must not end with a period: %s" % subject)
-    if re.search(r"co-authored-by", text, re.IGNORECASE):
+    if re.search(r"^co-authored-by:", message_of(text), re.IGNORECASE | re.MULTILINE):
         problems.append("commit message must not contain a Co-Authored-By trailer")
     return problems
 
@@ -74,6 +82,7 @@ def main(argv):
         return 2
     with open(argv[1], encoding="utf-8", errors="replace") as fh:
         text = fh.read()
+    text = message_of(text)
     for w in warnings(text):
         print("commit-subject-check: " + w, file=sys.stderr)
     problems = check(text)
